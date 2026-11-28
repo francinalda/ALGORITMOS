@@ -1,128 +1,60 @@
-# ALGORITMOS
-(UFMA) Trabalho de Algoritmos e Estrutura de Dados I
+# 🍔 Estoque da Lanchonete
 
-Projeto feito em linguagem C.
-# **🍔 Sistema de Controle de Estoque \- Lanchonete**
+Trabalho de Algoritmos e Estruturas de Dados I — UFMA.
 
-Um programa em **Linguagem C** pura desenvolvido para gerenciamento de estoque de salgados de uma lanchonete. O projeto foi estruturado com foco **didático**, demonstrando a aplicação prática de vetores, laços, condicionais e manipulação básica de memória no terminal.
+Programa em C para gerenciar o estoque de uma lanchonete pelo terminal. O projeto demonstra o uso de estruturas, ponteiros, listas encadeadas e alocação dinâmica de memória.
 
-## **📐 Como o Programa Funciona na Memória (Vetores Paralelos)**
+## Como o estoque funciona
 
-O sistema utiliza **Vetores Paralelos**: dois vetores (precos e quantidades) vinculados pelo mesmo índice (i).
+Cada produto tem um código único, um nome, um preço unitário e uma quantidade em estoque. Cada nó da lista guarda um produto e um ponteiro para o próximo nó.
 
-| Propriedade | Posição \[0\] | Posição \[1\] | Posição \[2\] | ... | Posição \[9\]   |
-| :---- | :---: | :---: | :---: | :---: | ----- |
-| **Produto Exemplo** | Coxinha | Empada | Pastel | ... | *(Vazio)* |
-| **precos\[i\]** | R\$ 6.50 | R\$ 8.00 | R\$ 5.00 | ... | R\$ 0.00 |
-| **quantidades\[i\]** | 12 | 3 | 20 | ... | 0 |
+Ao cadastrar um produto, o programa aloca um novo nó com `malloc` e o insere no início da lista. Ao remover um produto, ajusta os ponteiros para retirar o nó da lista e libera sua memória com `free`. Se o produto removido for o primeiro, o próximo nó passa a ser o início da lista.
 
-**📌 Capacidade Máxima:** TAM\_MAX \= 10 itens simultâneos.
+## Funcionalidades
 
-### **🔄 Remoção de Itens (Reorganização de Memória)**
+| Opção | Ação |
+| --- | --- |
+| `1` | Listar os produtos com código, nome, preço e quantidade. |
+| `2` | Vender por código, calcular o valor da venda e descontar as unidades do estoque. |
+| `3` | Cadastrar um produto com código, nome, preço e quantidade inicial. |
+| `4` | Editar o preço e a quantidade de um produto existente. |
+| `5` | Remover um produto pelo código. |
+| `6` | Mostrar o número de produtos cadastrados, o total de unidades e o valor total em estoque. |
+| `0` | Encerrar o programa e liberar a memória da lista. |
 
-Ao excluir o item da posição 1, o programa desloca os elementos seguintes uma posição para a esquerda para eliminar o espaço vago:
+O valor total em estoque é a soma de `preço unitário × quantidade` de cada produto. Com a lista vazia, os três totais da opção `6` são zero.
 
-`Antes da remoção:  [0: Coxinha] -> [1: Empada] -> [2: Pastel]`  
-`Ação:               Apagar posição 1 (Empada)`  
-`Deslocamento:       Pastel (índice 2) move para índice 1`  
-`Depois da remoção: [0: Coxinha] -> [1: Pastel] (Total passa de 3 para 2)`
+## Regras e limitações
 
-## **⚡ Melhorias e Otimizações Realizadas**
+- O cadastro exige código inteiro positivo e sem duplicatas, nome preenchido, preço maior que zero e quantidade inicial maior ou igual a zero.
+- A venda exige uma quantidade inteira positiva e estoque suficiente.
+- Nas entradas de preço, use ponto como separador decimal, por exemplo: `4.50`.
+- Os dados ficam em memória durante a execução. As alterações feitas no menu são perdidas ao fechar o programa.
 
-| Recurso | Versão Anterior | Versão Refatorada | Benefício Didático   |
-| :---- | :---- | :---- | :---- |
-| **Tamanho do Estoque** | Valor 10 espalhado no código | Constante \#define TAM\_MAX 10 | Centraliza alterações e evita números soltos. |
-| **Zeramento de Vetores** | Laço while manual | Inicialização \= {0} | Recurso nativo do C para limpar memória RAM. |
-| **Laços de Repetição** | Laços while com contador | Laço for (int i \= 0; i \< total; i++) | Estrutura padrão e mais limpa para iterações. |
-| **Incrementos** | total \= total \+ 1 | total++ / total-- | Sintaxe idiomática e moderna da Linguagem C. |
-| **Escopo de Variáveis** | Variáveis globais/no topo | Declaradas no bloco de uso | Melhora a organização e economiza memória. |
+## Arquivos do projeto
 
-## **🎓 Conceitos de C Explicados**
+| Arquivo | Responsabilidade |
+| --- | --- |
+| `Codigo em C.c` | Menu, leitura e validação das entradas e chamadas às funções do estoque. |
+| `estoque.c` | Operações da lista e estatísticas do estoque. |
+| `estoque.h` | Estruturas e declarações das funções do módulo de estoque. |
 
-### **1\. Endereço de Memória (scanf e &)**
+## Como compilar e executar no Windows
 
-No comando scanf("%f", \&precos\[total\]);, o operador **&** indica o **endereço de memória** onde a resposta do usuário deve ser armazenada.
+Com o GCC instalado, abra o PowerShell ou o Prompt de Comando na pasta do projeto. Compile os dois arquivos `.c` juntos:
 
-### **2\. Validação de Entrada**
-
-`if (precos[total] > 0 && quantidades[total] >= 0) { ... }`
-
-Evita erros de dados garantindo que o preço seja positivo e a quantidade não seja negativa.
-
-### **3\. Operadores Acumuladores (+=)**
-
-`soma_precos += precos[i];                   // soma_precos = soma_precos + precos[i]`  
-`valor_total += precos[i] * quantidades[i];  // Calcula o patrimônio em estoque`
-
-## **🖥️ Demonstração da Interface no Terminal**
-
-`===== ESTOQUE DA LANCHONETE =====`  
-`1 - Cadastrar`  
-`2 - Listar`  
-`3 - Modificar`  
-`4 - Apagar`  
-`5 - Estatisticas`  
-`0 - Sair`  
-`Escolha: 1`
-
-`Preco: 6.50`  
-`Quantidade: 10`  
-`Cadastrado com sucesso!`
-
-## ⚙️ Funcionalidades do Menu
-
-- **1 - Cadastrar:** Insere o preço e a quantidade no próximo índice livre.
-- **2 - Listar:** Exibe os itens cadastrados com posições, preços e quantidades.
-- **3 - Modificar:** Altera preço e quantidade de um item. Valores fora das regras mantêm os dados anteriores. Letras nos campos de novo preço e nova quantidade geram um aviso e uma nova tentativa.
-- **4 - Apagar:** Remove o item e desloca os elementos seguintes para a esquerda.
-- **5 - Estatísticas:** Exibe média de preços, valor total em estoque e a posição e quantidade dos itens com menos de 5 unidades.
-- **0 - Sair:** Encerra o programa.
-
-Se forem digitadas letras no menu, o programa avisa e apresenta o menu novamente.
-
-## 🛠️ Como Compilar e Executar
-
-Para compilar seguindo as instruções abaixo, é necessário ter o GCC instalado e disponível no terminal.
-Execute os comandos na pasta do projeto.
-
-O código C está no arquivo `Codigo em C.c`.
-
-### Windows
-
-Compile:
-
-```bash
-gcc -std=c11 -Wall -Wextra "Codigo em C.c" -o estoque.exe
+```cmd
+gcc -std=c11 -Wall -Wextra "Codigo em C.c" estoque.c -o lanchonete.exe
 ```
 
-Execute no PowerShell ou Prompt de Comando:
+Depois execute:
 
-```powershell
-.\estoque.exe
+```cmd
+.\lanchonete.exe
 ```
-
-### Linux
-
-Compile:
-
-```bash
-gcc -std=c11 -Wall -Wextra "Codigo em C.c" -o estoque
-```
-
-Execute:
-
-```bash
-./estoque
-```
-
-## **📋 Regras de Negócio e Limitações**
-
-> * **Capacidade Fixa**: Até 10 itens simultâneos (TAM\_MAX \= 10).  
-> * **Acesso por Índice**: Posições de 0 a total \- 1\.  
-> * **Armazenamento Volátil**: Os dados permanecem na memória RAM enquanto o programa estiver aberto.
-
 
 ## Integrantes
+
 - Weslley Romeu Rego
 - Camilla Victoria Ferreira Costa
 - Francinalda de Araujo Maia
